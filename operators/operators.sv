@@ -279,5 +279,7 @@ module tb;
     $display("e=%0b",e);
     f={2{c,d}};
     $display("f=%0b",f);
-  end
+    $display(""); 
+ end
 endmodule
+// ----------------after pulling the data 
