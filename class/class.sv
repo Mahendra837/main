@@ -1,5 +1,5 @@
 //--------------
-  class b;
+  class a;
   rand int a;
   rand integer b;
   rand longint c;
