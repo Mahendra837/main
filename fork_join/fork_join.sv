@@ -475,6 +475,51 @@ endmodule
 
 
 
+//-------------process
+ module test;
+   int a=0;
+   int b=0;
+   process p1,p2;
+   initial begin
+     fork:f1
+       //tread1
+       begin
+         wait(p2 != null);
+         p2.await();
+        p1=process::self();
+        a++;
+         #1;
+         p1.suspend();
+         $display("%S",p1.status());
+        $display("a=%0D",a);
+       end
+      
+       //tread2
+      
+       begin
+         b++;
+         p2=process::self();
+         $display("b=%0d",b);
+       end
+      
+       //tread2
+      
+       begin
+         #5;
+         p1.await();
+         $display("a+b=%0d",a+b);
+       end
+      
+     join_any
+     wait(p1 != null)
+     p1.resume();
+     $display("after fork process");
+   
+   end
+   endmodule
+  
+
+
 
 
 
